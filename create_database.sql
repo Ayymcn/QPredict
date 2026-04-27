@@ -28,7 +28,6 @@ INSERT INTO stores (name, area) VALUES
 ('Lidl Lee High Road', 'Lewisham'),
 ('Lidl Old Kent Road', 'Peckham');
 
-SELECT * FROM stores;
 
 ALTER TABLE stores
 ADD column latitude DECIMAL(9, 6),
@@ -88,9 +87,24 @@ WHERE name = 'Lidl Lee High Road';
 UPDATE stores SET latitude = 51.483700, longitude = -0.054800
 WHERE name = 'Lidl Old Kent Road';
 
-INSERT INTO stores (id, name, area) VALUES
-(6, 'Tesco Express - Bermondsey', 'Bermondsey'),
-(7, 'Asda - Surrey Quays', 'Bermondsey'),
-(8, 'Sainsbury\'s - Rotherhithe', 'Rotherhithe'),
-(9, 'Tesco - Greenwich Peninsula', 'Greenwich Peninsula'),
-(10, 'Morrisons - North Greenwich', 'North Greenwich');
+INSERT INTO stores (name, area) VALUES
+('Tesco Express - Bermondsey', 'Bermondsey'),
+('Asda - Surrey Quays', 'Bermondsey'),
+('Sainsbury''s - Rotherhithe', 'Rotherhithe'),
+('Tesco - Greenwich Peninsula', 'Greenwich Peninsula'),
+('Morrisons - North Greenwich', 'North Greenwich');
+
+UPDATE stores SET latitude = 51.492330, longitude = -0.064310
+WHERE name = 'Tesco Express - Bermondsey';
+
+UPDATE stores SET latitude = 51.494535, longitude = 0.046669
+WHERE name = 'Asda - Surrey Quays';
+
+UPDATE stores SET latitude = 51.495800, longitude = -0.063500
+WHERE name = 'Sainsbury''s - Rotherhithe';
+
+UPDATE stores SET latitude = 51.501000, longitude = 0.004700
+WHERE name = 'Tesco - Greenwich Peninsula';
+
+UPDATE stores SET latitude = 51.509900, longitude = 0.115400
+WHERE name = 'Morrisons - North Greenwich';
