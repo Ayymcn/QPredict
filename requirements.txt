@@ -5,3 +5,5 @@ joblib
 numpy
 mysql-connector-python
 requests
+gunicorn
+python-dotenv
