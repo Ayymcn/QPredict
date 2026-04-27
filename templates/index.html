@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QPredict</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="QPredict logo" class="logo">
+
+            <h1>QPredict</h1>
+
+            <p class="subtitle">
+                Find out the likely queue time at your supermarket before you travel, based on your selected time, weather conditions, and nearby events.
+            </p>
+
+            <div class="top-actions">
+                <a href="{{ url_for('favourites') }}" class="favourites-link-btn">View Favourite Stores</a>
+            </div>
+
+            <form action="{{ url_for('predict') }}" method="POST">
+                <label for="store">Store</label>
+                <select name="store" id="store" required>
+                    <option value="">-- Select a store --</option>
+                    {% for store in stores %}
+                        <option value="{{ store[0] }}">{{ store[1] }} - {{ store[2] }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="visit_time">Date and time</label>
+                <input type="datetime-local" name="visit_time" id="visit_time" required>
+
+                <button type="submit">Get prediction</button>
+            </form>
+        </div>
+
+        <div class="card favourites-preview">
+            <h2>Manage Favourite Stores</h2>
+            <p>
+                Save supermarkets you use often, then open your favourites page to remove them when needed.
+            </p>
+
+            <div class="store-list">
+                {% for store in stores %}
+                    <div class="store-row">
+                        <span class="store-name">{{ store[1] }} - {{ store[2] }}</span>
+
+                        {% if store[0] in favourite_ids %}
+                            <span class="saved-label">Saved</span>
+                        {% else %}
+                            <form action="{{ url_for('add_favourite', store_id=store[0]) }}" method="POST">
+                                <button type="submit" class="small-btn">Add to favourites</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

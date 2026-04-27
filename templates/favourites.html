@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favourite Stores - QPredict</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Favourite Stores</h1>
+            <p class="subtitle">Manage the supermarkets you have saved for quick access.</p>
+
+            <div class="top-actions">
+                <a href="{{ url_for('home') }}" class="favourites-link-btn">Back to Home</a>
+            </div>
+
+            {% if favourite_stores %}
+                <div class="store-list">
+                    {% for store in favourite_stores %}
+                        <div class="store-row">
+                            <span class="store-name">{{ store[1] }} - {{ store[2] }}</span>
+                            <form action="{{ url_for('remove_favourite', store_id=store[0]) }}" method="POST">
+                                <button type="submit" class="remove-btn">Remove</button>
+                            </form>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No favourite stores saved yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

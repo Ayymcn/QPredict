@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QPredict Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="QPredict logo" class="logo">
+    <div class="container">
+        <h1>Prediction Result</h1>
+
+        <p><strong>Store:</strong> {{ prediction.store }}</p>
+        <p><strong>Area:</strong> {{ prediction.area }}</p>
+        <p><strong>Visit time:</strong> {{ prediction.visit_time }}</p>
+        <p><strong>Predicted wait:</strong> {{ prediction.predicted_wait }}</p>
+        {% if prediction.label == "Quiet" %}
+    <span class="badge quiet">{{ prediction.label }}</span>
+{% elif prediction.label == "Moderate" %}
+    <span class="badge moderate">{{ prediction.label }}</span>
+{% else %}
+    <span class="badge busy">{{ prediction.label }}</span>
+{% endif %}
+        <p><strong>Reason:</strong> {{ prediction.reason }}</p>
+        <div class="result-box">
+    <p><strong>Temperature:</strong> {{ prediction.temperature }} °C</p>
+        <p><strong>Precipitation:</strong> {{ prediction.precipitation }}</p>
+    <p><strong>Nearby events found:</strong> {{ prediction.event_count }}</p>
+    <p><strong>Nearby event:</strong> {{ prediction.event_name }}</p>
+    <p><strong>Reason:</strong> {{ prediction.reason }}</p>
+</div>
+        <div class="center">
+    <a href="{{ url_for('home') }}" class="back-btn">← Go back</a>
+</div>
+    </div>
+</body>
+</html>
